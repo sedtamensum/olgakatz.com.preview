@@ -1,0 +1,128 @@
+/*
+VOICE   calm, clinical, warm; a small specialist practice, no hype
+IDEA    the practice's own printed handout: navy letterhead, soft pastel panels
+PICTURE the watercolor portrait on Home; Mr. Foxy on his page
+COLOUR  navy (dominant), pale sky and mint panels (support), soft rose only for emergencies
+TYPE    Source Serif 4 for headings, Source Sans 3 for everything else; no motion
+*/
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0e1524);
+  --ink:light-dark(#1a2232,#e7ebf3);
+  --muted:light-dark(#475467,#b3bccc);
+  --navy:light-dark(#1d3d78,#a9c2f0);
+  --navy-fill:light-dark(#1d3d78,#1a3566);
+  --navy-deep:light-dark(#142c58,#0b1730);
+  --sky:light-dark(#edf2f9,#162038);
+  --mint:light-dark(#e8f2ed,#122620);
+  --rose:light-dark(#fdeaef,#3a1823);
+  --rose-ink:light-dark(#7d1531,#ffd3de);
+  --line:light-dark(#c8d2e2,#2b3a5a);
+  --card:light-dark(#ffffff,#131c30);
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --sans:"Source Sans 3","Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);color:var(--navy);line-height:1.15;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(32px,4.6vw,48px);font-weight:600}
+h2{font-size:clamp(24px,3vw,32px);font-weight:600}
+h3{font-size:21px;font-weight:600}
+p{margin:0 0 1em}
+a{color:var(--navy);text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--navy);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding:clamp(32px,5vw,64px) 0}
+.nowrap{white-space:nowrap}
+.visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-9999px;top:8px;background:var(--bg);color:var(--navy);padding:10px 16px;border:2px solid var(--navy);z-index:10}
+.skip:focus{left:16px}
+
+/* top band and navigation */
+.topband{background:var(--navy-deep);color:#fff;font-size:16px}
+.topband .wrap{display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:center;padding-block:9px}
+.topband a{color:#fff;text-decoration:none;font-weight:600}
+.topband a:hover,.topband a:focus-visible{text-decoration:underline}
+.topband :focus-visible{outline-color:#fff}
+.topband .sep{opacity:.6}
+@media (max-width:600px){.topband .sep{display:none}.topband .wrap{flex-direction:column;align-items:center;gap:2px}}
+.sitenav{background:var(--sky);border-bottom:1px solid var(--line)}
+.sitenav ul{list-style:none;margin:0 auto;padding:6px max(4vw,16px);max-width:1120px;display:flex;flex-wrap:wrap;justify-content:center;gap:2px 6px}
+.sitenav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;color:var(--navy);font-weight:600;border-bottom:3px solid transparent}
+.sitenav a:hover{border-bottom-color:var(--line)}
+.sitenav a[aria-current=page]{border-bottom-color:var(--navy)}
+
+/* buttons and cards */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:10px;background:var(--navy-fill);color:#fff;font:600 17px/1.2 var(--sans);text-decoration:none;border:2px solid var(--navy-fill);cursor:pointer}
+.btn:hover{background:var(--navy-deep);border-color:var(--navy-deep);text-decoration:none}
+.btn.ghost{background:transparent;color:var(--navy);border-color:var(--navy)}
+.btn.ghost:hover{background:var(--sky)}
+.cards{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.card{display:flex;flex-direction:column;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:22px 24px;text-decoration:none;color:var(--ink)}
+a.card:hover,a.card:focus-visible{border-color:var(--navy);background:var(--sky)}
+.card h2,.card h3{margin-bottom:.35em}
+.card p{margin:0;color:var(--muted)}
+.card .more{margin-top:auto;padding-top:14px;color:var(--navy);font-weight:600}
+.card .more::after{content:" \2192"}
+
+/* content pages */
+.page{padding:clamp(28px,4vw,52px) 0 clamp(36px,5vw,64px)}
+.prose{max-width:760px}
+.prose h2{margin-top:1.4em}
+.prose ul{padding-left:1.25em;margin:0 0 1em}
+.prose li{margin-bottom:.35em}
+.reviewed{margin-top:2em;padding-top:1em;border-top:1px solid var(--line);color:var(--muted);font-size:16px}
+.callout{background:var(--sky);border-radius:14px;padding:20px 24px;margin:0 0 1.5em}
+.urgent{background:var(--rose);color:var(--ink);border-radius:14px;padding:22px 26px;margin:0 0 1.75em}
+.urgent h2{color:var(--rose-ink);margin-top:0}
+.urgent strong{color:var(--rose-ink)}
+
+/* footer */
+.sitefoot{background:var(--navy-deep);color:#e9eef8;font-size:15px}
+.sitefoot .wrap{display:grid;gap:18px 32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));padding-block:28px}
+.sitefoot a{color:#fff}
+.sitefoot :focus-visible{outline-color:#fff}
+.sitefoot ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.sitefoot p{margin:0 0 .4em}
+
+/* shared page parts */
+.lede{font-size:19px;color:var(--ink)}
+.crumb{margin:0 0 14px;font-weight:600}
+.crumb a{text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.cards.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));margin-top:28px}
+.prose h3{margin-top:1.3em}
+.refs{font-size:15px;color:var(--muted)}
+.refs a{overflow-wrap:anywhere}
+.phoneband{background:var(--sky);border-radius:14px;padding:20px 24px;margin-top:2em}
+.phoneband p:last-child{margin:0}
+.updated{color:var(--muted);font-size:16px}
+
+/* About */
+.creds{display:grid;gap:20px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));margin:28px 0 8px}
+.creds section{background:var(--sky);border-radius:14px;padding:20px 24px}
+.creds h2{font-size:22px;margin:0 0 .6em}
+.creds dl{margin:0;display:grid;gap:12px}
+.creds dt{font-weight:700}
+.creds dd{margin:0}
+
+/* Mr. Foxy */
+.foxy-hero{display:grid;gap:clamp(20px,4vw,44px);grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:center;margin-bottom:clamp(28px,4vw,44px)}
+.foxy-hero img{display:block;width:100%;height:auto;border-radius:18px;border:1.5px solid var(--line)}
+@media (max-width:720px){.foxy-hero{grid-template-columns:1fr}.foxy-hero img{max-width:420px}}
+.watch{max-width:560px}
+.watch .card h3{font-size:24px}
+.tiles{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));margin-top:16px}
+.tile{position:relative;border:2px dashed var(--line);background:var(--mint);border-radius:14px;padding:38px 20px 18px}
+.tile h3{font-size:19px;margin:0 0 .35em}
+.tile p{margin:0;color:var(--ink);font-size:16px}
+.tile .tag{position:absolute;top:10px;left:20px;font-size:14px;font-weight:700;color:var(--muted)}
+.videobox{aspect-ratio:16/9;max-width:720px;display:grid;place-items:center;text-align:center;padding:20px;background:var(--sky);border:2px dashed var(--line);border-radius:14px;color:var(--muted);margin:8px 0 24px}
+.cards.two .card h2{font-size:clamp(22px,2.4vw,27px)}
+.previewbar{background:#fff4d6;color:#4a3700;text-align:center;font-size:15px;padding:6px 16px;border-bottom:1px solid #e9d9a6}
